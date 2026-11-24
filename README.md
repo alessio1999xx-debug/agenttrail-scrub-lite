@@ -2,6 +2,8 @@
 
 Claude Code saves every session transcript as local JSONL under `~/.claude`, including any API key, token or `.env` value that passed through the terminal or a pasted file. agenttrail-scrub-lite helps you find those secrets with a read-only scan using only the standard library: it reports where they are and never modifies your files.
 
+Need to scan other AI coding agents, redact secrets in place, or get a per-provider rotation checklist? That is the full [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
+
 - One file, Python 3.9+. Nothing to `pip install`.
 - Default target: `~/.claude/projects/**/*.jsonl` (override with `--path`).
 - Masked previews only; exit code `1` when at least one secret pattern is reported.
@@ -13,8 +15,6 @@ curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/agenttrail-scr
 chmod +x agenttrail_scrub_lite.py
 python agenttrail_scrub_lite.py --help
 ```
-
-(Until the repo is public, copy `agenttrail_scrub_lite.py` from this tree instead of curling.)
 
 ## Where Claude Code stores transcripts (and why secrets end up there)
 
@@ -51,6 +51,28 @@ python agenttrail_scrub_lite.py --path ~/.claude/projects/my-encoded-path
 python agenttrail_scrub_lite.py --path ./session.jsonl
 ```
 
+Example output, recorded 25 Nov 2026 (Europe/Rome) on a throwaway sample JSONL. The token is fake and is shown only as a masked preview. Exit code `1`.
+
+```text
+================================================================================
+                   AGENTTRAIL-SCRUB-LITE SCAN REPORT                           
+================================================================================
+Target                 : session.jsonl
+JSONL Files Scanned    : 1
+Findings               : 1
+Secrets Reported       : 1
+--------------------------------------------------------------------------------
+Findings (1 total):
+
+1. Provider  : OpenAI API Key
+   Path      : session.jsonl
+   Line      : 1
+   Preview   : sk-p...aaa
+   Details   : OpenAI API Key match (masked preview)
+================================================================================
+Read-only scan. No files were modified. Rotate any real credentials at the provider.
+```
+
 The report lists provider, file path, line number and a masked preview (`abcd...xyz`). Nothing is written back to disk. If matches appear, rotate the real credentials at the provider — this tool only helps you find them.
 
 ## Run it before sharing a transcript or a bug report
@@ -66,24 +88,23 @@ Use the exit code in a pre-share checklist or a local hook so you do not paste a
 
 agenttrail-scrub-lite checks **Claude Code** JSONL transcripts only, with regex patterns and a text report. It is read-only.
 
-The full **[AgentTrail Scrub AI transcript secret cleaner](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=lite_repo&utm_content=agenttrail-scrub-lite)** adds:
+| Capability | Lite (free) | Paid AgentTrail Scrub |
+| --- | --- | --- |
+| Default scan target | Claude Code `~/.claude/projects` (override with `--path`) | Discovers Claude Code, Cursor, Gemini CLI, Aider, Codex, Continue.dev and Open Interpreter, plus any `--paths` you pass |
+| Detection | Regex patterns (Anthropic, OpenAI, Google, GitHub, AWS, Stripe, Slack, JWT, private-key headers, `.env`-style assignments) | Regex plus Shannon entropy checks |
+| Redact secrets in the files | No (read-only) | Yes (`--redact`, with a backup first) |
+| Allowlist for known-safe values | No | Yes (`--allowlist`) |
+| Retention / cleanup of old transcripts | No | Yes (`--apply-retention`, `--retention-days`) |
+| Per-provider rotation checklist | No | Yes (`--rotation-guide`) |
+| Output | Plain text | Text or JSON (`--json`) |
 
-- other AI coding agents and any `--paths` you pass
-- Shannon entropy checks on top of the regexes
-- `--redact` with timestamped backups
-- allowlist for known-safe values
-- retention / scheduled cleanup of old transcripts
-- per-provider rotation checklist
-
-One-time payment, yours to keep. No subscription.
-
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=lite_repo&utm_content=agenttrail-scrub-lite).
+One-time payment, yours to keep. No subscription. Full tool: [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite). Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
 
 ## Need more?
 
-Need the full version? **AgentTrail Scrub** on PyForge: https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=lite_repo&utm_content=agenttrail-scrub-lite
+Need the full version? **AgentTrail Scrub** on PyForge: https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite
 
-Or get every PyForge tool, current and future, with the All-Access Pass: https://py-forge.com/pass?utm_source=github&utm_medium=lite_repo&utm_content=agenttrail-scrub-lite
+Or get every PyForge tool, current and future, with the All-Access Pass: https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite
 
 ## Tests
 
