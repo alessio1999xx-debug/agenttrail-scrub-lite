@@ -260,6 +260,7 @@ def build_parser() -> argparse.ArgumentParser:
             "agenttrail-scrub-ai-transcript-secret-cleaner"
             "?utm_source=github&utm_medium=cli&utm_content=agenttrail-scrub-lite"
         ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument(
