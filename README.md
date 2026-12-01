@@ -1,20 +1,32 @@
 # agenttrail-scrub-lite: scan Claude Code transcripts for leaked secrets
 
+[![PyPI](https://img.shields.io/pypi/v/agenttrail-scrub-lite)](https://pypi.org/project/agenttrail-scrub-lite/)
+
 Claude Code saves every session transcript as local JSONL under `~/.claude`, including any API key, token or `.env` value that passed through the terminal or a pasted file. agenttrail-scrub-lite helps you find those secrets with a read-only scan using only the standard library: it reports where they are and never modifies your files.
 
 Need to scan other AI coding agents, redact secrets in place, or get a per-provider rotation checklist? That is the full [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
 
-- One file, Python 3.9+. Nothing to `pip install`.
+- Optional `pip install`, or just download the one file. Python 3.9+ standard library only.
 - Default target: `~/.claude/projects/**/*.jsonl` (override with `--path`).
 - Masked previews only; exit code `1` when at least one secret pattern is reported.
 
 ## Install
 
 ```bash
+pip install agenttrail-scrub-lite
+# or: pipx install agenttrail-scrub-lite
+agenttrail-scrub-lite --help
+```
+
+Or download the single file (Python 3.9+, stdlib only, no extra packages):
+
+```bash
 curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/agenttrail-scrub-lite/main/agenttrail_scrub_lite.py
 chmod +x agenttrail_scrub_lite.py
 python agenttrail_scrub_lite.py --help
 ```
+
+After `pip install`, use `agenttrail-scrub-lite` in place of `python agenttrail_scrub_lite.py`.
 
 ## Where Claude Code stores transcripts (and why secrets end up there)
 
